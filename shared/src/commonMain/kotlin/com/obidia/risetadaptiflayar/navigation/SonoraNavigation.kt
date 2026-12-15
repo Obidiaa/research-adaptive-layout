@@ -208,10 +208,6 @@ fun SonoraIconRail(
     }
 }
 
-// endregion
-
-// region Expanded / Large / Extra large · side navigation
-
 private class SideNavSpec(
     val width: Dp,
     val wordmarkTop: Dp,
@@ -346,8 +342,6 @@ private fun SideNavItem(
         )
     }
 }
-
-// endregion
 
 @Composable
 private fun SonoraMark(fontSize: TextUnit) {
