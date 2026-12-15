@@ -86,7 +86,8 @@ enum class HomeMixCardVariant(
 
 fun SonoraWindowSize.homeMixCardVariant(): HomeMixCardVariant = when (this) {
     SonoraWindowSize.Compact,
-    SonoraWindowSize.FoldableUnfolded -> HomeMixCardVariant.Compact
+    SonoraWindowSize.UnfoldBookPosture,
+    SonoraWindowSize.UnfoldTablePosture -> HomeMixCardVariant.Compact
     SonoraWindowSize.Medium -> HomeMixCardVariant.Medium
     SonoraWindowSize.Expanded -> HomeMixCardVariant.Expanded
     SonoraWindowSize.Large -> HomeMixCardVariant.Large
@@ -207,7 +208,7 @@ private fun HomeMixCompactPreview() = MixPreview(SonoraWindowSize.Compact, 352.d
 
 @Preview
 @Composable
-private fun HomeMixFoldablePreview() = MixPreview(SonoraWindowSize.FoldableUnfolded, 320.dp)
+private fun HomeMixFoldablePreview() = MixPreview(SonoraWindowSize.UnfoldBookPosture, 320.dp)
 
 @Preview
 @Composable

@@ -7,20 +7,6 @@ import kotlin.test.assertEquals
 class SonoraDestinationTest {
 
     @Test
-    fun navLayoutFollowsPencilFrames() {
-        val expected = mapOf(
-            SonoraWindowSize.Compact to SonoraNavLayout.BottomBar,
-            SonoraWindowSize.Medium to SonoraNavLayout.Rail,
-            SonoraWindowSize.FoldableUnfolded to SonoraNavLayout.IconRail,
-            SonoraWindowSize.Expanded to SonoraNavLayout.SideNav,
-            SonoraWindowSize.Large to SonoraNavLayout.SideNav,
-            SonoraWindowSize.ExtraLarge to SonoraNavLayout.SideNav,
-        )
-        assertEquals(SonoraWindowSize.entries.toSet(), expected.keys)
-        expected.forEach { (size, layout) -> assertEquals(layout, size.navLayout(), "for $size") }
-    }
-
-    @Test
     fun compactShowsProfileOthersShowPlaylistsAndLiked() {
         assertEquals(
             listOf(SonoraDestination.Home, SonoraDestination.Search, SonoraDestination.Library, SonoraDestination.Profile),

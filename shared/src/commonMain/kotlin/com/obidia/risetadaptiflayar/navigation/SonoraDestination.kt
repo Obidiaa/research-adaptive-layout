@@ -31,30 +31,6 @@ val SonoraDestination.icon: DrawableResource
         SonoraDestination.Profile -> Res.drawable.ic_user_round
     }
 
-/** Which navigation chrome a window size uses, per `sonora-music-app.pen`. */
-enum class SonoraNavLayout {
-    /** Compact: bottom navigation bar. */
-    BottomBar,
-
-    /** Medium: navigation rail with icon + label. */
-    Rail,
-
-    /** Foldable unfolded: slim icon-only rail. */
-    IconRail,
-
-    /** Expanded / Large / Extra large: permanent side navigation. */
-    SideNav,
-}
-
-fun SonoraWindowSize.navLayout(): SonoraNavLayout = when (this) {
-    SonoraWindowSize.Compact -> SonoraNavLayout.BottomBar
-    SonoraWindowSize.Medium -> SonoraNavLayout.Rail
-    SonoraWindowSize.FoldableUnfolded -> SonoraNavLayout.IconRail
-    SonoraWindowSize.Expanded,
-    SonoraWindowSize.Large,
-    SonoraWindowSize.ExtraLarge -> SonoraNavLayout.SideNav
-}
-
 fun SonoraWindowSize.navDestinations(): List<SonoraDestination> = when (this) {
     SonoraWindowSize.Compact -> listOf(
         SonoraDestination.Home,

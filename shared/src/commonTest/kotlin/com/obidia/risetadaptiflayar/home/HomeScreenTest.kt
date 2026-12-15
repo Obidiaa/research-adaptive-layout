@@ -11,7 +11,8 @@ class HomeScreenTest {
     fun mostPlayedCountMatchesPencilFrames() {
         val expected = mapOf(
             SonoraWindowSize.Compact to 2,
-            SonoraWindowSize.FoldableUnfolded to 6,
+            SonoraWindowSize.UnfoldBookPosture to 6,
+            SonoraWindowSize.UnfoldTablePosture to 6,
             SonoraWindowSize.Medium to 5,
             SonoraWindowSize.Expanded to 6,
             SonoraWindowSize.Large to 6,

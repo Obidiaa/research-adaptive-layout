@@ -10,7 +10,8 @@ class HomeMixCardVariantTest {
     fun variantFollowsPencilFrames() {
         val expected = mapOf(
             SonoraWindowSize.Compact to HomeMixCardVariant.Compact,
-            SonoraWindowSize.FoldableUnfolded to HomeMixCardVariant.Compact,
+            SonoraWindowSize.UnfoldBookPosture to HomeMixCardVariant.Compact,
+            SonoraWindowSize.UnfoldTablePosture to HomeMixCardVariant.Compact,
             SonoraWindowSize.Medium to HomeMixCardVariant.Medium,
             SonoraWindowSize.Expanded to HomeMixCardVariant.Expanded,
             SonoraWindowSize.Large to HomeMixCardVariant.Large,

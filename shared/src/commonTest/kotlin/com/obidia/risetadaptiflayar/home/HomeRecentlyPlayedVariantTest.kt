@@ -10,7 +10,8 @@ class HomeRecentlyPlayedVariantTest {
     fun variantFollowsPencilFrames() {
         val expected = mapOf(
             SonoraWindowSize.Compact to HomeRecentlyPlayedVariant.Compact,
-            SonoraWindowSize.FoldableUnfolded to HomeRecentlyPlayedVariant.Compact,
+            SonoraWindowSize.UnfoldBookPosture to HomeRecentlyPlayedVariant.Compact,
+            SonoraWindowSize.UnfoldTablePosture to HomeRecentlyPlayedVariant.Compact,
             SonoraWindowSize.Medium to HomeRecentlyPlayedVariant.Medium,
             SonoraWindowSize.Expanded to HomeRecentlyPlayedVariant.Expanded,
             SonoraWindowSize.Large to HomeRecentlyPlayedVariant.Large,

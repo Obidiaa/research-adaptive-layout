@@ -56,7 +56,8 @@ enum class HomeTopBarVariant {
 
 fun SonoraWindowSize.homeTopBarVariant(): HomeTopBarVariant = when (this) {
     SonoraWindowSize.Compact,
-    SonoraWindowSize.FoldableUnfolded -> HomeTopBarVariant.Stacked
+    SonoraWindowSize.UnfoldBookPosture,
+    SonoraWindowSize.UnfoldTablePosture -> HomeTopBarVariant.Stacked
     SonoraWindowSize.Medium -> HomeTopBarVariant.Row
     SonoraWindowSize.Expanded -> HomeTopBarVariant.HeadingAboveSearch
     SonoraWindowSize.Large -> HomeTopBarVariant.RowWithAvatar
@@ -305,7 +306,7 @@ private fun HomeTopBarCompactPreview() = TopBarPreview(SonoraWindowSize.Compact,
 
 @Preview
 @Composable
-private fun HomeTopBarFoldablePreview() = TopBarPreview(SonoraWindowSize.FoldableUnfolded, 320.dp)
+private fun HomeTopBarFoldablePreview() = TopBarPreview(SonoraWindowSize.UnfoldBookPosture, 320.dp)
 
 @Preview
 @Composable

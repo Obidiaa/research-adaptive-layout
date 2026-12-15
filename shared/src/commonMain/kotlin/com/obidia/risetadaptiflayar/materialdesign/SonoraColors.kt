@@ -26,4 +26,7 @@ object SonoraColors {
     val ProgressTrack = Color(0xFF3D4439)
     val ProgressTrackPanel = Color(0xFF42483E)
     val Hinge = Color(0xFF1C211A)
+
+    /** The dark band over the fold in tabletop posture. */
+    val HingeSeam = Color(0xFF080B09)
 }

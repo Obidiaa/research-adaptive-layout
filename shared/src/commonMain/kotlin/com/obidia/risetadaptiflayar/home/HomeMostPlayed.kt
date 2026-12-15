@@ -95,7 +95,8 @@ enum class HomeMostPlayedVariant(
 
 fun SonoraWindowSize.homeMostPlayedVariant(): HomeMostPlayedVariant = when (this) {
     SonoraWindowSize.Compact -> HomeMostPlayedVariant.Compact
-    SonoraWindowSize.FoldableUnfolded -> HomeMostPlayedVariant.Foldable
+    SonoraWindowSize.UnfoldBookPosture,
+    SonoraWindowSize.UnfoldTablePosture -> HomeMostPlayedVariant.Foldable
     SonoraWindowSize.Medium -> HomeMostPlayedVariant.Medium
     SonoraWindowSize.Expanded -> HomeMostPlayedVariant.Expanded
     SonoraWindowSize.Large -> HomeMostPlayedVariant.Large
@@ -232,7 +233,7 @@ private fun HomeMostPlayedCompactPreview() = MostPlayedPreview(SonoraWindowSize.
 
 @Preview
 @Composable
-private fun HomeMostPlayedFoldablePreview() = MostPlayedPreview(SonoraWindowSize.FoldableUnfolded, 320.dp, 6)
+private fun HomeMostPlayedFoldablePreview() = MostPlayedPreview(SonoraWindowSize.UnfoldBookPosture, 320.dp, 6)
 
 @Preview
 @Composable

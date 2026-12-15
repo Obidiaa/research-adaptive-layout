@@ -54,7 +54,8 @@ enum class MiniPlayerVariant(
 fun SonoraWindowSize.miniPlayerVariant(): MiniPlayerVariant? = when (this) {
     SonoraWindowSize.Compact -> MiniPlayerVariant.Compact
     SonoraWindowSize.Medium -> MiniPlayerVariant.Medium
-    SonoraWindowSize.FoldableUnfolded -> MiniPlayerVariant.Foldable
+    SonoraWindowSize.UnfoldBookPosture -> MiniPlayerVariant.Foldable
+    SonoraWindowSize.UnfoldTablePosture,
     SonoraWindowSize.Expanded,
     SonoraWindowSize.Large,
     SonoraWindowSize.ExtraLarge -> null
@@ -158,6 +159,6 @@ private fun MiniPlayerMediumPreview() = MiniPlayerPreview(SonoraWindowSize.Mediu
 
 @Preview
 @Composable
-private fun MiniPlayerFoldablePreview() = MiniPlayerPreview(SonoraWindowSize.FoldableUnfolded, 356.dp)
+private fun MiniPlayerFoldablePreview() = MiniPlayerPreview(SonoraWindowSize.UnfoldBookPosture, 356.dp)
 
 // endregion

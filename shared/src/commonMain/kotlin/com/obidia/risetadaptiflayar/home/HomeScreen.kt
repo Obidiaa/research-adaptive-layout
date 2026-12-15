@@ -18,7 +18,8 @@ import com.obidia.risetadaptiflayar.materialdesign.SonoraColors
 /** Content padding around the home sections, measured from each Pencil frame. */
 internal fun SonoraWindowSize.homeContentPadding(): PaddingValues = when (this) {
     SonoraWindowSize.Compact -> PaddingValues(horizontal = 20.dp, vertical = 16.dp)
-    SonoraWindowSize.FoldableUnfolded -> PaddingValues(horizontal = 16.dp, vertical = 16.dp)
+    SonoraWindowSize.UnfoldBookPosture,
+    SonoraWindowSize.UnfoldTablePosture -> PaddingValues(horizontal = 16.dp, vertical = 16.dp)
     SonoraWindowSize.Medium -> PaddingValues(horizontal = 24.dp, vertical = 40.dp)
     SonoraWindowSize.Expanded,
     SonoraWindowSize.Large -> PaddingValues(horizontal = 28.dp, vertical = 40.dp)
@@ -29,7 +30,8 @@ internal fun SonoraWindowSize.homeContentPadding(): PaddingValues = when (this) 
 internal fun SonoraWindowSize.homeMostPlayedCount(): Int = when (this) {
     SonoraWindowSize.Compact -> 2
     SonoraWindowSize.Medium -> 5
-    SonoraWindowSize.FoldableUnfolded,
+    SonoraWindowSize.UnfoldBookPosture,
+    SonoraWindowSize.UnfoldTablePosture,
     SonoraWindowSize.Expanded,
     SonoraWindowSize.Large -> 6
     SonoraWindowSize.ExtraLarge -> 8
@@ -113,7 +115,7 @@ private fun HomeScreenCompactPreview() = HomeScreenPreview(SonoraWindowSize.Comp
 
 @Preview(widthDp = 356, heightDp = 900)
 @Composable
-private fun HomeScreenFoldablePreview() = HomeScreenPreview(SonoraWindowSize.FoldableUnfolded)
+private fun HomeScreenFoldablePreview() = HomeScreenPreview(SonoraWindowSize.UnfoldBookPosture)
 
 @Preview(widthDp = 635, heightDp = 896)
 @Composable

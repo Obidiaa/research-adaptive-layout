@@ -116,7 +116,8 @@ fun SonoraWindowSize.nowPlayingPanelVariant(): NowPlayingPanelVariant? = when (t
     SonoraWindowSize.Expanded -> NowPlayingPanelVariant.Expanded
     SonoraWindowSize.Large -> NowPlayingPanelVariant.Large
     SonoraWindowSize.ExtraLarge -> NowPlayingPanelVariant.ExtraLarge
-    SonoraWindowSize.FoldableUnfolded -> NowPlayingPanelVariant.Foldable
+    SonoraWindowSize.UnfoldBookPosture,
+    SonoraWindowSize.UnfoldTablePosture -> NowPlayingPanelVariant.Foldable
 }
 
 private val PanelPadding = 28.dp
@@ -127,12 +128,16 @@ private val TouchBleed = 10.dp
 /**
  * Fixed-width right-hand column: artwork, track info, progress, transport controls and
  * the "Up next" queue. Scrolls vertically when the window is too short.
+ *
+ * @param showArtwork false hides the artwork, e.g. in tabletop posture where it is shown
+ *   on the upright half of the screen instead.
  */
 @Composable
 fun NowPlayingPanel(
     variant: NowPlayingPanelVariant,
     state: PlayerUiState,
     modifier: Modifier = Modifier,
+    showArtwork: Boolean = true,
 ) {
     Column(
         modifier = modifier
@@ -151,8 +156,10 @@ fun NowPlayingPanel(
             letterSpacing = 1.sp,
         )
         Spacer(Modifier.height(24.dp))
-        Artwork(variant, state.track)
-        Spacer(Modifier.height(20.dp))
+        if (showArtwork) {
+            Artwork(variant, state.track)
+            Spacer(Modifier.height(20.dp))
+        }
         TrackInfo(variant, state)
         Spacer(Modifier.height(24.dp))
         Progress(variant, state)
@@ -403,6 +410,6 @@ private fun NowPlayingPanelExtraLargePreview() = PanelPreview(SonoraWindowSize.E
 
 @Preview(heightDp = 960)
 @Composable
-private fun NowPlayingPanelFoldablePreview() = PanelPreview(SonoraWindowSize.FoldableUnfolded)
+private fun NowPlayingPanelFoldablePreview() = PanelPreview(SonoraWindowSize.UnfoldBookPosture)
 
 // endregion

@@ -10,7 +10,8 @@ class HomeTopBarVariantTest {
     fun variantFollowsPencilFrames() {
         val expected = mapOf(
             SonoraWindowSize.Compact to HomeTopBarVariant.Stacked,
-            SonoraWindowSize.FoldableUnfolded to HomeTopBarVariant.Stacked,
+            SonoraWindowSize.UnfoldBookPosture to HomeTopBarVariant.Stacked,
+            SonoraWindowSize.UnfoldTablePosture to HomeTopBarVariant.Stacked,
             SonoraWindowSize.Medium to HomeTopBarVariant.Row,
             SonoraWindowSize.Expanded to HomeTopBarVariant.HeadingAboveSearch,
             SonoraWindowSize.Large to HomeTopBarVariant.RowWithAvatar,

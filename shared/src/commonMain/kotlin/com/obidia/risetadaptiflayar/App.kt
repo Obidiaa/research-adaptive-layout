@@ -29,8 +29,14 @@ private fun MediumPreview() {
 
 @Composable
 @Preview(widthDp = 840, heightDp = 960)
-private fun FoldableUnfoldedPreview() {
-    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.FoldableUnfolded) }
+private fun UnfoldBookPosturePreview() {
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.UnfoldBookPosture) }
+}
+
+@Composable
+@Preview(widthDp = 840, heightDp = 960)
+private fun UnfoldTablePosturePreview() {
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.UnfoldTablePosture) }
 }
 
 @Composable

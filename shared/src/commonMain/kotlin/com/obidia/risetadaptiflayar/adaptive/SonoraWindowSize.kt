@@ -1,6 +1,5 @@
 package com.obidia.risetadaptiflayar.adaptive
 
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.window.core.layout.WindowSizeClass
@@ -17,8 +16,10 @@ import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOW
  * - [Expanded]         : 840–1199 dp    (frame "Expanded · 1024×960")
  * - [Large]            : 1200–1599 dp   (frame "Large · 1366×960")
  * - [ExtraLarge]       : ≥ 1600 dp      (frame "Extra large · 1680×1000")
- * - [FoldableUnfolded] : ≥ 840 dp with a separating vertical hinge
- *                        (frame "Foldable phone · unfolded · 840×960 dp", Android only)
+ * - [UnfoldBookPosture]  : ≥ 840 dp with a separating vertical hinge
+ *                          (frame "Foldable phone · unfolded · 840×960 dp", Android only)
+ * - [UnfoldTablePosture] : half-open with a horizontal fold (tabletop)
+ *                          (frame "Foldable phone · tabletop posture · 840×960 dp", Android only)
  */
 enum class SonoraWindowSize {
     Compact,
@@ -26,12 +27,17 @@ enum class SonoraWindowSize {
     Expanded,
     Large,
     ExtraLarge,
-    FoldableUnfolded,
+    UnfoldBookPosture,
+    UnfoldTablePosture,
 }
 
-fun WindowSizeClass.toSonoraWindowSize(hasSeparatingVerticalHinge: Boolean): SonoraWindowSize = when {
+fun WindowSizeClass.toSonoraWindowSize(
+    hasSeparatingVerticalHinge: Boolean,
+    isTabletop: Boolean = false,
+): SonoraWindowSize = when {
+    isTabletop -> SonoraWindowSize.UnfoldTablePosture
     hasSeparatingVerticalHinge && isWidthAtLeastBreakpoint(WIDTH_DP_EXPANDED_LOWER_BOUND) ->
-        SonoraWindowSize.FoldableUnfolded
+        SonoraWindowSize.UnfoldBookPosture
     isWidthAtLeastBreakpoint(WIDTH_DP_EXTRA_LARGE_LOWER_BOUND) -> SonoraWindowSize.ExtraLarge
     isWidthAtLeastBreakpoint(WIDTH_DP_LARGE_LOWER_BOUND) -> SonoraWindowSize.Large
     isWidthAtLeastBreakpoint(WIDTH_DP_EXPANDED_LOWER_BOUND) -> SonoraWindowSize.Expanded
@@ -41,7 +47,8 @@ fun WindowSizeClass.toSonoraWindowSize(hasSeparatingVerticalHinge: Boolean): Son
 
 /**
  * Reads the current window and maps it to a [SonoraWindowSize].
- * Hinges are only reported on Android (via androidx.window); other platforms never yield [SonoraWindowSize.FoldableUnfolded].
+ * Hinges are only reported on Android (via androidx.window); other platforms never yield
+ * [SonoraWindowSize.UnfoldBookPosture] or [SonoraWindowSize.UnfoldTablePosture].
  *
  * Call this once at the screen / navigation level and pass the result down as an explicit
  * `windowSize: SonoraWindowSize` parameter, so layout composables stay stateless and previewable.
@@ -50,5 +57,9 @@ fun WindowSizeClass.toSonoraWindowSize(hasSeparatingVerticalHinge: Boolean): Son
 fun currentSonoraWindowSize(): SonoraWindowSize {
     val info = currentWindowAdaptiveInfoV2()
     val hasSeparatingVerticalHinge = info.windowPosture.hingeList.any { it.isVertical && it.isSeparating }
-    return info.windowSizeClass.toSonoraWindowSize(hasSeparatingVerticalHinge)
+    return info.windowSizeClass.toSonoraWindowSize(
+        hasSeparatingVerticalHinge = hasSeparatingVerticalHinge,
+        isTabletop = info.windowPosture.isTabletop,
+    )
 }
+

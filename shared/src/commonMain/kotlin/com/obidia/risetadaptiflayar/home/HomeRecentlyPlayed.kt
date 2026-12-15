@@ -87,7 +87,8 @@ enum class HomeRecentlyPlayedVariant(
 
 fun SonoraWindowSize.homeRecentlyPlayedVariant(): HomeRecentlyPlayedVariant = when (this) {
     SonoraWindowSize.Compact,
-    SonoraWindowSize.FoldableUnfolded -> HomeRecentlyPlayedVariant.Compact
+    SonoraWindowSize.UnfoldBookPosture,
+    SonoraWindowSize.UnfoldTablePosture -> HomeRecentlyPlayedVariant.Compact
     SonoraWindowSize.Medium -> HomeRecentlyPlayedVariant.Medium
     SonoraWindowSize.Expanded -> HomeRecentlyPlayedVariant.Expanded
     SonoraWindowSize.Large -> HomeRecentlyPlayedVariant.Large
@@ -206,7 +207,7 @@ private fun HomeRecentlyPlayedCompactPreview() = RecentlyPlayedPreview(SonoraWin
 
 @Preview
 @Composable
-private fun HomeRecentlyPlayedFoldablePreview() = RecentlyPlayedPreview(SonoraWindowSize.FoldableUnfolded, 320.dp)
+private fun HomeRecentlyPlayedFoldablePreview() = RecentlyPlayedPreview(SonoraWindowSize.UnfoldBookPosture, 320.dp)
 
 @Preview
 @Composable

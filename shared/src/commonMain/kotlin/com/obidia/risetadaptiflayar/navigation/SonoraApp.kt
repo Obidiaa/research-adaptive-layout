@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -31,6 +33,7 @@ import com.obidia.risetadaptiflayar.home.HomeScreen
 import com.obidia.risetadaptiflayar.materialdesign.SonoraColors
 import com.obidia.risetadaptiflayar.home.player.MiniPlayer
 import com.obidia.risetadaptiflayar.home.player.NowPlayingPanel
+import com.obidia.risetadaptiflayar.home.player.TabletopArtwork
 import com.obidia.risetadaptiflayar.home.player.PlayerUiState
 import com.obidia.risetadaptiflayar.home.player.SamplePlayerState
 import com.obidia.risetadaptiflayar.home.player.miniPlayerVariant
@@ -40,6 +43,8 @@ import com.obidia.risetadaptiflayar.home.player.nowPlayingPanelVariant
  * Root of the app: Navigation 3 back stack + adaptive navigation chrome.
  *
  * @param windowSize pass `currentSonoraWindowSize()` at runtime, or a fixed value in previews.
+ *   For [SonoraWindowSize.UnfoldTablePosture] the shell shows the tabletop "Now playing" layout;
+ *   back stack and player state are kept for when it unfolds flat.
  */
 @Composable
 fun SonoraApp(
@@ -53,6 +58,7 @@ fun SonoraApp(
     }
 
     var player by remember { mutableStateOf(initialPlayerState) }
+
     val miniPlayerVariant = windowSize.miniPlayerVariant()
     val panelVariant = windowSize.nowPlayingPanelVariant()
 
@@ -65,8 +71,20 @@ fun SonoraApp(
             { MiniPlayer(variant = variant, state = player) }
         },
         playerPanel = panelVariant?.let { variant ->
-            { NowPlayingPanel(variant = variant, state = player) }
+            {
+                if (windowSize == SonoraWindowSize.UnfoldTablePosture) {
+                    NowPlayingPanel(
+                        variant = variant,
+                        state = player,
+                        showArtwork = false,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    NowPlayingPanel(variant = variant, state = player)
+                }
+            }
         },
+        tabletopArtwork = { TabletopArtwork(track = player.track) },
     ) {
         NavDisplay(
             backStack = backStack,
@@ -95,6 +113,8 @@ fun SonoraApp(
  *
  * [miniPlayer] sits under the content column (above the bottom bar on compact);
  * [playerPanel] is a right-hand column, behind a hinge strip on the foldable.
+ * In tabletop posture there is no navigation or [content]: [tabletopArtwork] fills the upright
+ * half, then the hinge seam, then [playerPanel] (without artwork) on the flat half.
  */
 @Composable
 fun SonoraAppShell(
@@ -104,6 +124,7 @@ fun SonoraAppShell(
     modifier: Modifier = Modifier,
     miniPlayer: (@Composable () -> Unit)? = null,
     playerPanel: (@Composable () -> Unit)? = null,
+    tabletopArtwork: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val destinations = windowSize.navDestinations()
@@ -112,8 +133,8 @@ fun SonoraAppShell(
         .background(SonoraColors.Background)
         .windowInsetsPadding(WindowInsets.safeDrawing)
 
-    when (windowSize.navLayout()) {
-        SonoraNavLayout.BottomBar -> Column(shellModifier) {
+    when (windowSize) {
+        SonoraWindowSize.Compact -> Column(shellModifier) {
             Box(Modifier.weight(1f)) { content() }
             miniPlayer?.invoke()
             SonoraBottomBar(
@@ -124,13 +145,19 @@ fun SonoraAppShell(
             )
         }
 
-        SonoraNavLayout.Rail -> Row(shellModifier) {
+        SonoraWindowSize.Medium -> Row(shellModifier) {
             SonoraNavRail(destinations, selected, onSelect)
             ContentColumn(miniPlayer, content)
             playerPanel?.invoke()
         }
 
-        SonoraNavLayout.IconRail -> Row(shellModifier) {
+        SonoraWindowSize.UnfoldTablePosture -> Column(shellModifier) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { tabletopArtwork?.invoke() }
+            Box(Modifier.fillMaxWidth().height(16.dp).background(SonoraColors.HingeSeam))
+            Box(Modifier.weight(1f).fillMaxWidth()) { playerPanel?.invoke() }
+        }
+
+        SonoraWindowSize.UnfoldBookPosture -> Row(shellModifier) {
             SonoraIconRail(destinations, selected, onSelect)
             ContentColumn(miniPlayer, content)
             if (playerPanel != null) {
@@ -139,7 +166,9 @@ fun SonoraAppShell(
             }
         }
 
-        SonoraNavLayout.SideNav -> Row(shellModifier) {
+        SonoraWindowSize.Expanded,
+        SonoraWindowSize.Large,
+        SonoraWindowSize.ExtraLarge -> Row(shellModifier) {
             SonoraSideNav(windowSize, destinations, selected, onSelect)
             ContentColumn(miniPlayer, content)
             playerPanel?.invoke()

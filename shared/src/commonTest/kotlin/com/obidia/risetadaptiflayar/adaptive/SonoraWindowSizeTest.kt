@@ -7,9 +7,9 @@ import kotlin.test.assertEquals
 
 class SonoraWindowSizeTest {
 
-    private fun sizeFor(widthDp: Float, hinge: Boolean = false): SonoraWindowSize =
+    private fun sizeFor(widthDp: Float, hinge: Boolean = false, tabletop: Boolean = false): SonoraWindowSize =
         WindowSizeClass.BREAKPOINTS_V2.computeWindowSizeClass(widthDp = widthDp, heightDp = 960f)
-            .toSonoraWindowSize(hinge)
+            .toSonoraWindowSize(hinge, tabletop)
 
     @Test
     fun widthBreakpointsMatchPencilFrames() {
@@ -32,8 +32,13 @@ class SonoraWindowSizeTest {
     }
 
     @Test
-    fun separatingHingeOnExpandedWidthIsFoldable() {
-        assertEquals(SonoraWindowSize.FoldableUnfolded, sizeFor(840f, hinge = true))
+    fun separatingHingeOnExpandedWidthIsBookPosture() {
+        assertEquals(SonoraWindowSize.UnfoldBookPosture, sizeFor(840f, hinge = true))
+    }
+
+    @Test
+    fun tabletopPostureIsTablePosture() {
+        assertEquals(SonoraWindowSize.UnfoldTablePosture, sizeFor(840f, tabletop = true))
     }
 
     @Test

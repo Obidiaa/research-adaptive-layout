@@ -19,7 +19,8 @@ class PlayerVariantTest {
         val expected = mapOf(
             SonoraWindowSize.Compact to MiniPlayerVariant.Compact,
             SonoraWindowSize.Medium to MiniPlayerVariant.Medium,
-            SonoraWindowSize.FoldableUnfolded to MiniPlayerVariant.Foldable,
+            SonoraWindowSize.UnfoldBookPosture to MiniPlayerVariant.Foldable,
+            SonoraWindowSize.UnfoldTablePosture to null,
             SonoraWindowSize.Expanded to null,
             SonoraWindowSize.Large to null,
             SonoraWindowSize.ExtraLarge to null,
@@ -43,7 +44,8 @@ class PlayerVariantTest {
             SonoraWindowSize.Expanded to NowPlayingPanelVariant.Expanded,
             SonoraWindowSize.Large to NowPlayingPanelVariant.Large,
             SonoraWindowSize.ExtraLarge to NowPlayingPanelVariant.ExtraLarge,
-            SonoraWindowSize.FoldableUnfolded to NowPlayingPanelVariant.Foldable,
+            SonoraWindowSize.UnfoldBookPosture to NowPlayingPanelVariant.Foldable,
+            SonoraWindowSize.UnfoldTablePosture to NowPlayingPanelVariant.Foldable,
         )
         assertEquals(SonoraWindowSize.entries.toSet(), expected.keys)
         expected.forEach { (size, variant) -> assertEquals(variant, size.nowPlayingPanelVariant(), "for $size") }
@@ -56,7 +58,10 @@ class PlayerVariantTest {
         assertEquals(360.dp, NowPlayingPanelVariant.ExtraLarge.width)
         assertEquals(412.dp, NowPlayingPanelVariant.Foldable.width)
         NowPlayingPanelVariant.entries.forEach {
-            val expected = if (it == NowPlayingPanelVariant.Expanded) 3 else 4
+            val expected = when (it) {
+                NowPlayingPanelVariant.Expanded -> 3
+                else -> 4
+            }
             assertEquals(expected, it.queueCount, "for $it")
         }
     }
@@ -66,7 +71,7 @@ class PlayerVariantTest {
         SonoraWindowSize.entries.forEach { size ->
             val mini = size.miniPlayerVariant() != null
             val panel = size.nowPlayingPanelVariant() != null
-            if (size == SonoraWindowSize.FoldableUnfolded) {
+            if (size == SonoraWindowSize.UnfoldBookPosture) {
                 assertTrue(mini && panel, "for $size")
             } else {
                 assertTrue(mini xor panel, "for $size")
