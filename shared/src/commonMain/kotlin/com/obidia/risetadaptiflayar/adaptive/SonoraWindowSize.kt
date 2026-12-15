@@ -1,6 +1,7 @@
 package com.obidia.risetadaptiflayar.adaptive
 
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.window.core.layout.WindowSizeClass
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_EXPANDED_LOWER_BOUND
@@ -47,7 +48,7 @@ fun WindowSizeClass.toSonoraWindowSize(hasSeparatingVerticalHinge: Boolean): Son
  */
 @Composable
 fun currentSonoraWindowSize(): SonoraWindowSize {
-    val info = currentWindowAdaptiveInfo(supportLargeAndXLargeWidth = true)
+    val info = currentWindowAdaptiveInfoV2()
     val hasSeparatingVerticalHinge = info.windowPosture.hingeList.any { it.isVertical && it.isSeparating }
     return info.windowSizeClass.toSonoraWindowSize(hasSeparatingVerticalHinge)
 }
