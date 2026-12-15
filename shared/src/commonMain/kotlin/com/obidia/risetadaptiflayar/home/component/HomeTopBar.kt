@@ -1,4 +1,4 @@
-package com.obidia.risetadaptiflayar.home
+package com.obidia.risetadaptiflayar.home.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -71,7 +71,7 @@ private const val HintLong = "Search songs, artists, albums"
  * Home screen header: greeting, search entry point and (on some sizes) wordmark / profile avatar.
  *
  * Has no outer padding; the screen supplies content padding.
- * The [variant] is chosen at screen level via [SonoraWindowSize.homeTopBarVariant].
+ * The [variant] is chosen at screen level via [homeTopBarVariant].
  */
 @Composable
 fun HomeTopBar(

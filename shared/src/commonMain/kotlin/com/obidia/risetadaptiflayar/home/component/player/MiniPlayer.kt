@@ -1,4 +1,4 @@
-package com.obidia.risetadaptiflayar.home.player
+package com.obidia.risetadaptiflayar.home.component.player
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

@@ -1,4 +1,4 @@
-package com.obidia.risetadaptiflayar.home.player
+package com.obidia.risetadaptiflayar.home.component.player
 
 import org.jetbrains.compose.resources.DrawableResource
 import risetadaptiflayar.shared.generated.resources.Res

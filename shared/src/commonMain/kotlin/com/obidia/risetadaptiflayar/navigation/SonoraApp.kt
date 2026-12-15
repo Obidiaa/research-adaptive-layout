@@ -31,13 +31,13 @@ import androidx.navigation3.ui.NavDisplay
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
 import com.obidia.risetadaptiflayar.home.HomeScreen
 import com.obidia.risetadaptiflayar.materialdesign.SonoraColors
-import com.obidia.risetadaptiflayar.home.player.MiniPlayer
-import com.obidia.risetadaptiflayar.home.player.NowPlayingPanel
-import com.obidia.risetadaptiflayar.home.player.TabletopArtwork
-import com.obidia.risetadaptiflayar.home.player.PlayerUiState
-import com.obidia.risetadaptiflayar.home.player.SamplePlayerState
-import com.obidia.risetadaptiflayar.home.player.miniPlayerVariant
-import com.obidia.risetadaptiflayar.home.player.nowPlayingPanelVariant
+import com.obidia.risetadaptiflayar.home.component.player.MiniPlayer
+import com.obidia.risetadaptiflayar.home.component.player.NowPlayingPanel
+import com.obidia.risetadaptiflayar.home.component.player.TabletopArtwork
+import com.obidia.risetadaptiflayar.home.component.player.PlayerUiState
+import com.obidia.risetadaptiflayar.home.component.player.SamplePlayerState
+import com.obidia.risetadaptiflayar.home.component.player.miniPlayerVariant
+import com.obidia.risetadaptiflayar.home.component.player.nowPlayingPanelVariant
 
 /**
  * Root of the app: Navigation 3 back stack + adaptive navigation chrome.

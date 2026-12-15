@@ -1,6 +1,8 @@
 package com.obidia.risetadaptiflayar.home
 
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
+import com.obidia.risetadaptiflayar.home.component.HomeMixCardVariant
+import com.obidia.risetadaptiflayar.home.component.homeMixCardVariant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

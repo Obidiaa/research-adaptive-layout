@@ -1,6 +1,7 @@
 package com.obidia.risetadaptiflayar.home
 
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
+import com.obidia.risetadaptiflayar.home.component.SampleMostPlayedSongs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

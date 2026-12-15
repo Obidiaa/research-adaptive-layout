@@ -1,6 +1,8 @@
 package com.obidia.risetadaptiflayar.home
 
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
+import com.obidia.risetadaptiflayar.home.component.HomeMostPlayedVariant
+import com.obidia.risetadaptiflayar.home.component.homeMostPlayedVariant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

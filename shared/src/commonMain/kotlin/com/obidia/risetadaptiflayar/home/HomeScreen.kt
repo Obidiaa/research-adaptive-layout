@@ -13,6 +13,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
+import com.obidia.risetadaptiflayar.home.component.HomeMix
+import com.obidia.risetadaptiflayar.home.component.HomeMixCard
+import com.obidia.risetadaptiflayar.home.component.HomeMostPlayed
+import com.obidia.risetadaptiflayar.home.component.HomeRecentlyPlayed
+import com.obidia.risetadaptiflayar.home.component.HomeTopBar
+import com.obidia.risetadaptiflayar.home.component.MostPlayedSong
+import com.obidia.risetadaptiflayar.home.component.RecentAlbum
+import com.obidia.risetadaptiflayar.home.component.SampleHomeMix
+import com.obidia.risetadaptiflayar.home.component.SampleMostPlayedSongs
+import com.obidia.risetadaptiflayar.home.component.SampleRecentAlbums
+import com.obidia.risetadaptiflayar.home.component.homeMixCardVariant
+import com.obidia.risetadaptiflayar.home.component.homeMostPlayedVariant
+import com.obidia.risetadaptiflayar.home.component.homeRecentlyPlayedVariant
+import com.obidia.risetadaptiflayar.home.component.homeTopBarVariant
 import com.obidia.risetadaptiflayar.materialdesign.SonoraColors
 
 /** Content padding around the home sections, measured from each Pencil frame. */

@@ -1,4 +1,4 @@
-package com.obidia.risetadaptiflayar.home
+package com.obidia.risetadaptiflayar.home.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
 import com.obidia.risetadaptiflayar.materialdesign.SonoraColors
-import com.obidia.risetadaptiflayar.home.player.formatDuration
+import com.obidia.risetadaptiflayar.home.component.player.formatDuration
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import risetadaptiflayar.shared.generated.resources.Res

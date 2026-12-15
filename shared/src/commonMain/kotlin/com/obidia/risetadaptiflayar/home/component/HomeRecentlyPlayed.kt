@@ -1,4 +1,4 @@
-package com.obidia.risetadaptiflayar.home
+package com.obidia.risetadaptiflayar.home.component
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

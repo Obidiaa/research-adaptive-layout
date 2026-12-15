@@ -2,12 +2,12 @@ package com.obidia.risetadaptiflayar.player
 
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
 import androidx.compose.ui.unit.dp
-import com.obidia.risetadaptiflayar.home.player.MiniPlayerVariant
-import com.obidia.risetadaptiflayar.home.player.NowPlayingPanelVariant
-import com.obidia.risetadaptiflayar.home.player.SamplePlayerState
-import com.obidia.risetadaptiflayar.home.player.formatDuration
-import com.obidia.risetadaptiflayar.home.player.miniPlayerVariant
-import com.obidia.risetadaptiflayar.home.player.nowPlayingPanelVariant
+import com.obidia.risetadaptiflayar.home.component.player.MiniPlayerVariant
+import com.obidia.risetadaptiflayar.home.component.player.NowPlayingPanelVariant
+import com.obidia.risetadaptiflayar.home.component.player.SamplePlayerState
+import com.obidia.risetadaptiflayar.home.component.player.formatDuration
+import com.obidia.risetadaptiflayar.home.component.player.miniPlayerVariant
+import com.obidia.risetadaptiflayar.home.component.player.nowPlayingPanelVariant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
