@@ -1,6 +1,6 @@
 package com.obidia.risetadaptiflayar
 
-import androidx.compose.material3.MaterialTheme
+import com.obidia.risetadaptiflayar.materialdesign.SonoraTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
@@ -10,7 +10,7 @@ import com.obidia.risetadaptiflayar.navigation.SonoraApp
 @Composable
 @Preview
 fun App() {
-    MaterialTheme {
+    SonoraTheme {
         SonoraApp(windowSize = currentSonoraWindowSize())
     }
 }
@@ -18,35 +18,35 @@ fun App() {
 @Composable
 @Preview(widthDp = 390, heightDp = 844)
 private fun CompactPreview() {
-    MaterialTheme { SonoraApp(windowSize = SonoraWindowSize.Compact) }
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.Compact) }
 }
 
 @Composable
 @Preview(widthDp = 720, heightDp = 960)
 private fun MediumPreview() {
-    MaterialTheme { SonoraApp(windowSize = SonoraWindowSize.Medium) }
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.Medium) }
 }
 
 @Composable
 @Preview(widthDp = 840, heightDp = 960)
 private fun FoldableUnfoldedPreview() {
-    MaterialTheme { SonoraApp(windowSize = SonoraWindowSize.FoldableUnfolded) }
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.FoldableUnfolded) }
 }
 
 @Composable
 @Preview(widthDp = 1024, heightDp = 960)
 private fun ExpandedPreview() {
-    MaterialTheme { SonoraApp(windowSize = SonoraWindowSize.Expanded) }
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.Expanded) }
 }
 
 @Composable
 @Preview(widthDp = 1366, heightDp = 960)
 private fun LargePreview() {
-    MaterialTheme { SonoraApp(windowSize = SonoraWindowSize.Large) }
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.Large) }
 }
 
 @Composable
 @Preview(widthDp = 1680, heightDp = 1000)
 private fun ExtraLargePreview() {
-    MaterialTheme { SonoraApp(windowSize = SonoraWindowSize.ExtraLarge) }
+    SonoraTheme { SonoraApp(windowSize = SonoraWindowSize.ExtraLarge) }
 }

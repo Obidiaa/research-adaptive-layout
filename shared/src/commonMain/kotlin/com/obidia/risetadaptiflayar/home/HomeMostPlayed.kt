@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
 import com.obidia.risetadaptiflayar.materialdesign.SonoraColors
-import com.obidia.risetadaptiflayar.player.formatDuration
+import com.obidia.risetadaptiflayar.home.player.formatDuration
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import risetadaptiflayar.shared.generated.resources.Res
@@ -138,8 +138,6 @@ fun HomeMostPlayed(
                             modifier = Modifier.weight(1f),
                         )
                     }
-                    // Keep the last, incomplete row aligned to the grid.
-                    repeat(variant.columns - rowSongs.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

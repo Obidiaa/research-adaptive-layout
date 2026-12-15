@@ -2,10 +2,14 @@ package com.obidia.risetadaptiflayar.player
 
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
 import androidx.compose.ui.unit.dp
+import com.obidia.risetadaptiflayar.home.player.MiniPlayerVariant
+import com.obidia.risetadaptiflayar.home.player.NowPlayingPanelVariant
+import com.obidia.risetadaptiflayar.home.player.SamplePlayerState
+import com.obidia.risetadaptiflayar.home.player.formatDuration
+import com.obidia.risetadaptiflayar.home.player.miniPlayerVariant
+import com.obidia.risetadaptiflayar.home.player.nowPlayingPanelVariant
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class PlayerVariantTest {
@@ -80,38 +84,6 @@ class PlayerUiStateTest {
         assertEquals(86f / 222f, state.progress)
         assertEquals(0f, state.copy(elapsedSeconds = 0).progress)
         assertEquals(1f, state.copy(elapsedSeconds = 999).progress)
-    }
-
-    @Test
-    fun togglesFlipOneFlag() {
-        assertFalse(state.togglePlay().isPlaying)
-        assertTrue(state.togglePlay().togglePlay().isPlaying)
-        assertFalse(state.toggleLike().isLiked)
-        assertTrue(state.toggleShuffle().isShuffle)
-        assertTrue(state.toggleRepeat().isRepeat)
-        assertEquals(state.copy(isShuffle = true), state.toggleShuffle())
-    }
-
-    @Test
-    fun skipNextRotatesQueue() {
-        val next = state.skipNext()
-        assertEquals("afterglow", next.track.id)
-        assertEquals(0, next.elapsedSeconds)
-        assertEquals(state.queue.drop(1) + state.track, next.queue)
-    }
-
-    @Test
-    fun skipPreviousUndoesSkipNext() {
-        val back = state.skipNext().skipPrevious()
-        assertEquals(state.track, back.track)
-        assertEquals(state.queue, back.queue)
-    }
-
-    @Test
-    fun skipWithEmptyQueueRestartsTrack() {
-        val solo = state.copy(queue = emptyList())
-        assertEquals(state.track, solo.skipNext().track)
-        assertEquals(0, solo.skipPrevious().elapsedSeconds)
     }
 
     @Test

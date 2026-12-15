@@ -11,10 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -23,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,19 +29,12 @@ import androidx.navigation3.ui.NavDisplay
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
 import com.obidia.risetadaptiflayar.home.HomeScreen
 import com.obidia.risetadaptiflayar.materialdesign.SonoraColors
-import com.obidia.risetadaptiflayar.player.MiniPlayer
-import com.obidia.risetadaptiflayar.player.NowPlayingPanel
-import com.obidia.risetadaptiflayar.player.PlayerActions
-import com.obidia.risetadaptiflayar.player.PlayerUiState
-import com.obidia.risetadaptiflayar.player.SamplePlayerState
-import com.obidia.risetadaptiflayar.player.miniPlayerVariant
-import com.obidia.risetadaptiflayar.player.nowPlayingPanelVariant
-import com.obidia.risetadaptiflayar.player.skipNext
-import com.obidia.risetadaptiflayar.player.skipPrevious
-import com.obidia.risetadaptiflayar.player.toggleLike
-import com.obidia.risetadaptiflayar.player.togglePlay
-import com.obidia.risetadaptiflayar.player.toggleRepeat
-import com.obidia.risetadaptiflayar.player.toggleShuffle
+import com.obidia.risetadaptiflayar.home.player.MiniPlayer
+import com.obidia.risetadaptiflayar.home.player.NowPlayingPanel
+import com.obidia.risetadaptiflayar.home.player.PlayerUiState
+import com.obidia.risetadaptiflayar.home.player.SamplePlayerState
+import com.obidia.risetadaptiflayar.home.player.miniPlayerVariant
+import com.obidia.risetadaptiflayar.home.player.nowPlayingPanelVariant
 
 /**
  * Root of the app: Navigation 3 back stack + adaptive navigation chrome.
@@ -61,34 +51,21 @@ fun SonoraApp(
     val backStack = remember {
         mutableStateListOf<SonoraDestination>().apply { navigateTopLevel(initialDestination) }
     }
-    // UI-only player: the controls just update this state, nothing plays.
+
     var player by remember { mutableStateOf(initialPlayerState) }
-    val playerActions = remember {
-        PlayerActions(
-            onPlayPause = { player = player.togglePlay() },
-            onLike = { player = player.toggleLike() },
-            onPrevious = { player = player.skipPrevious() },
-            onNext = { player = player.skipNext() },
-            onShuffle = { player = player.toggleShuffle() },
-            onRepeat = { player = player.toggleRepeat() },
-        )
-    }
     val miniPlayerVariant = windowSize.miniPlayerVariant()
     val panelVariant = windowSize.nowPlayingPanelVariant()
 
-    // Sonora sizes its own text; don't inherit MaterialTheme's bodyLarge (24sp line height),
-    // which would stretch every title/subtitle pair compared to the design.
-    CompositionLocalProvider(LocalTextStyle provides TextStyle.Default) {
     SonoraAppShell(
         windowSize = windowSize,
         selected = backStack.lastOrNull(),
         onSelect = { backStack.navigateTopLevel(it) },
         modifier = modifier,
         miniPlayer = miniPlayerVariant?.let { variant ->
-            { MiniPlayer(variant = variant, state = player, actions = playerActions) }
+            { MiniPlayer(variant = variant, state = player) }
         },
         playerPanel = panelVariant?.let { variant ->
-            { NowPlayingPanel(variant = variant, state = player, actions = playerActions) }
+            { NowPlayingPanel(variant = variant, state = player) }
         },
     ) {
         NavDisplay(
@@ -104,12 +81,12 @@ fun SonoraApp(
                             onProfileClick = { backStack.navigateTopLevel(SonoraDestination.Profile) },
                             onSeeAllRecentClick = { backStack.navigateTopLevel(SonoraDestination.Library) },
                         )
+
                         else -> PlaceholderScreen(key)
                     }
                 }
             },
         )
-    }
     }
 }
 

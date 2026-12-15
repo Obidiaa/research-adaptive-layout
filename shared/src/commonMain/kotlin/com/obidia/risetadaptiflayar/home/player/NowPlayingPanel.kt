@@ -1,4 +1,4 @@
-package com.obidia.risetadaptiflayar.player
+package com.obidia.risetadaptiflayar.home.player
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -132,7 +132,6 @@ private val TouchBleed = 10.dp
 fun NowPlayingPanel(
     variant: NowPlayingPanelVariant,
     state: PlayerUiState,
-    actions: PlayerActions,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -154,11 +153,11 @@ fun NowPlayingPanel(
         Spacer(Modifier.height(24.dp))
         Artwork(variant, state.track)
         Spacer(Modifier.height(20.dp))
-        TrackInfo(variant, state, actions)
+        TrackInfo(variant, state)
         Spacer(Modifier.height(24.dp))
         Progress(variant, state)
         Spacer(Modifier.height(12.dp))
-        TransportControls(variant, state, actions)
+        TransportControls(variant, state)
         Spacer(Modifier.height(16.dp))
         Box(
             Modifier
@@ -167,7 +166,7 @@ fun NowPlayingPanel(
                 .background(SonoraColors.Line),
         )
         Spacer(Modifier.height(20.dp))
-        UpNext(variant, state.queue.take(variant.queueCount), actions)
+        UpNext(variant, state.queue.take(variant.queueCount))
     }
 }
 
@@ -186,7 +185,7 @@ private fun Artwork(variant: NowPlayingPanelVariant, track: Track) {
 }
 
 @Composable
-private fun TrackInfo(variant: NowPlayingPanelVariant, state: PlayerUiState, actions: PlayerActions) {
+private fun TrackInfo(variant: NowPlayingPanelVariant, state: PlayerUiState) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(
@@ -215,7 +214,7 @@ private fun TrackInfo(variant: NowPlayingPanelVariant, state: PlayerUiState, act
             contentDescription = if (state.isLiked) "Unlike" else "Like",
             tint = if (state.isLiked) SonoraColors.Accent else SonoraColors.Muted,
             iconSize = variant.likeSize,
-            onClick = actions.onLike,
+            onClick = {},
             modifier = Modifier.offset(x = (40.dp - variant.likeSize) / 2),
         )
     }
@@ -262,7 +261,7 @@ private fun TimeText(text: String, variant: NowPlayingPanelVariant) {
 }
 
 @Composable
-private fun TransportControls(variant: NowPlayingPanelVariant, state: PlayerUiState, actions: PlayerActions) {
+private fun TransportControls(variant: NowPlayingPanelVariant, state: PlayerUiState) {
     Row(
         modifier = Modifier.bleedHorizontally(TouchBleed),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -273,15 +272,15 @@ private fun TransportControls(variant: NowPlayingPanelVariant, state: PlayerUiSt
             contentDescription = if (state.isShuffle) "Shuffle on" else "Shuffle off",
             tint = if (state.isShuffle) SonoraColors.Accent else SonoraColors.Muted,
             iconSize = variant.sideIconSize,
-            onClick = actions.onShuffle,
+            onClick = {},
         )
-        PlayerIconButton(Res.drawable.ic_skip_back, "Previous", SonoraColors.Text, variant.skipIconSize, actions.onPrevious)
+        PlayerIconButton(Res.drawable.ic_skip_back, "Previous", SonoraColors.Text, variant.skipIconSize, {})
         Box(
             modifier = Modifier
                 .size(44.dp)
                 .clip(CircleShape)
                 .background(SonoraColors.Accent)
-                .clickable(role = Role.Button, onClickLabel = state.playPauseLabel, onClick = actions.onPlayPause),
+                .clickable(role = Role.Button, onClickLabel = state.playPauseLabel, onClick = {}),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -291,19 +290,19 @@ private fun TransportControls(variant: NowPlayingPanelVariant, state: PlayerUiSt
                 modifier = Modifier.size(variant.centerIconSize),
             )
         }
-        PlayerIconButton(Res.drawable.ic_skip_forward, "Next", SonoraColors.Text, variant.skipIconSize, actions.onNext)
+        PlayerIconButton(Res.drawable.ic_skip_forward, "Next", SonoraColors.Text, variant.skipIconSize, {})
         PlayerIconButton(
             icon = Res.drawable.ic_repeat,
             contentDescription = if (state.isRepeat) "Repeat on" else "Repeat off",
             tint = if (state.isRepeat) SonoraColors.Accent else SonoraColors.Muted,
             iconSize = variant.sideIconSize,
-            onClick = actions.onRepeat,
+            onClick = {},
         )
     }
 }
 
 @Composable
-private fun UpNext(variant: NowPlayingPanelVariant, queue: List<Track>, actions: PlayerActions) {
+private fun UpNext(variant: NowPlayingPanelVariant, queue: List<Track>) {
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -320,14 +319,14 @@ private fun UpNext(variant: NowPlayingPanelVariant, queue: List<Track>, actions:
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
-                    .clickable(role = Role.Button, onClick = actions.onQueueClick)
+                    .clickable(role = Role.Button, onClick = {})
                     .padding(4.dp),
             )
         }
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(variant.queueRowSpacing)) {
             queue.forEach { track ->
-                QueueRow(variant, track, onClick = { actions.onQueueTrackClick(track) })
+                QueueRow(variant, track, onClick = { })
             }
         }
     }
@@ -387,7 +386,6 @@ private fun PanelPreview(windowSize: SonoraWindowSize) {
     NowPlayingPanel(
         variant = windowSize.nowPlayingPanelVariant()!!,
         state = SamplePlayerState,
-        actions = PlayerActions(),
     )
 }
 

@@ -1,4 +1,4 @@
-package com.obidia.risetadaptiflayar.player
+package com.obidia.risetadaptiflayar.home.player
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -35,7 +35,6 @@ import risetadaptiflayar.shared.generated.resources.ic_heart
 import risetadaptiflayar.shared.generated.resources.ic_skip_back
 import risetadaptiflayar.shared.generated.resources.ic_skip_forward
 
-/** Mini player strips drawn in `sonora-music-app.pen`. */
 enum class MiniPlayerVariant(
     internal val height: Dp,
     internal val background: Color,
@@ -45,17 +44,13 @@ enum class MiniPlayerVariant(
     internal val showSkip: Boolean,
     internal val playPauseTint: Color,
 ) {
-    /** Compact (frame "Compact · 390 dp"): like + pause, pause in text color. */
     Compact(60.dp, SonoraColors.MiniPlayer, 44.dp, 13.sp, 10.sp, showSkip = false, SonoraColors.Text),
 
-    /** Medium (frame "Medium · 720×960"): like, previous, pause, next. */
     Medium(64.dp, SonoraColors.MiniPlayerMedium, 48.dp, 13.sp, 10.sp, showSkip = true, SonoraColors.Accent),
 
-    /** Foldable left pane: like + pause, smaller type. */
     Foldable(60.dp, SonoraColors.MiniPlayer, 44.dp, 11.sp, 9.sp, showSkip = false, SonoraColors.Accent),
 }
 
-/** The mini player variant for [this] window, or null when the window shows only the panel. */
 fun SonoraWindowSize.miniPlayerVariant(): MiniPlayerVariant? = when (this) {
     SonoraWindowSize.Compact -> MiniPlayerVariant.Compact
     SonoraWindowSize.Medium -> MiniPlayerVariant.Medium
@@ -65,17 +60,10 @@ fun SonoraWindowSize.miniPlayerVariant(): MiniPlayerVariant? = when (this) {
     SonoraWindowSize.ExtraLarge -> null
 }
 
-private val ProgressHeight = 4.dp
-
-/**
- * Strip at the bottom of the content column: cover, title/artist, controls,
- * and a 4dp progress bar along the bottom edge. Fills the available width.
- */
 @Composable
 fun MiniPlayer(
     variant: MiniPlayerVariant,
     state: PlayerUiState,
-    actions: PlayerActions,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -83,7 +71,7 @@ fun MiniPlayer(
             .fillMaxWidth()
             .height(variant.height)
             .background(variant.background)
-            .clickable(onClickLabel = "Open player", onClick = actions.onOpen),
+            .clickable(onClickLabel = "Open player", onClick = {}),
     ) {
         Row(
             modifier = Modifier
@@ -125,32 +113,30 @@ fun MiniPlayer(
                 contentDescription = if (state.isLiked) "Unlike" else "Like",
                 tint = if (state.isLiked) SonoraColors.Accent else SonoraColors.Muted,
                 iconSize = 20.dp,
-                onClick = actions.onLike,
+                onClick = {},
             )
             if (variant.showSkip) {
-                PlayerIconButton(Res.drawable.ic_skip_back, "Previous", SonoraColors.Text, 20.dp, actions.onPrevious)
+                PlayerIconButton(Res.drawable.ic_skip_back, "Previous", SonoraColors.Text, 20.dp, {})
             }
             PlayerIconButton(
                 icon = state.playPauseIcon,
                 contentDescription = state.playPauseLabel,
                 tint = variant.playPauseTint,
                 iconSize = 24.dp,
-                onClick = actions.onPlayPause,
+                onClick = {},
             )
             if (variant.showSkip) {
-                PlayerIconButton(Res.drawable.ic_skip_forward, "Next", SonoraColors.Text, 20.dp, actions.onNext)
+                PlayerIconButton(Res.drawable.ic_skip_forward, "Next", SonoraColors.Text, 20.dp, {})
             }
         }
         PlayerProgressBar(
             progress = state.progress,
             activeColor = SonoraColors.Accent,
             trackColor = SonoraColors.ProgressTrack,
-            height = ProgressHeight,
+            height = 4.dp,
         )
     }
 }
-
-// region Previews — widths are each Pencil frame's mini player width.
 
 @Composable
 private fun MiniPlayerPreview(windowSize: SonoraWindowSize, width: Dp) {
@@ -158,7 +144,6 @@ private fun MiniPlayerPreview(windowSize: SonoraWindowSize, width: Dp) {
         MiniPlayer(
             variant = windowSize.miniPlayerVariant()!!,
             state = SamplePlayerState,
-            actions = PlayerActions(),
         )
     }
 }
