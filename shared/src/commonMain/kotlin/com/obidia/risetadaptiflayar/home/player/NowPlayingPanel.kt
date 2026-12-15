@@ -109,7 +109,6 @@ enum class NowPlayingPanelVariant(
     ),
 }
 
-/** The panel variant for [this] window, or null when the window shows only the mini player. */
 fun SonoraWindowSize.nowPlayingPanelVariant(): NowPlayingPanelVariant? = when (this) {
     SonoraWindowSize.Compact,
     SonoraWindowSize.Medium -> null
@@ -120,18 +119,6 @@ fun SonoraWindowSize.nowPlayingPanelVariant(): NowPlayingPanelVariant? = when (t
     SonoraWindowSize.UnfoldTablePosture -> NowPlayingPanelVariant.Foldable
 }
 
-private val PanelPadding = 28.dp
-
-/** Touch targets are 40dp but the design aligns the glyphs to the content edges. */
-private val TouchBleed = 10.dp
-
-/**
- * Fixed-width right-hand column: artwork, track info, progress, transport controls and
- * the "Up next" queue. Scrolls vertically when the window is too short.
- *
- * @param showArtwork false hides the artwork, e.g. in tabletop posture where it is shown
- *   on the upright half of the screen instead.
- */
 @Composable
 fun NowPlayingPanel(
     variant: NowPlayingPanelVariant,
@@ -145,7 +132,7 @@ fun NowPlayingPanel(
             .fillMaxHeight()
             .background(variant.background)
             .verticalScroll(rememberScrollState())
-            .padding(start = PanelPadding, end = PanelPadding, top = variant.topPadding, bottom = 24.dp),
+            .padding(start = 28.dp, end = 28.dp, top = variant.topPadding, bottom = 24.dp),
     ) {
         Text(
             text = "NOW PLAYING",
@@ -270,7 +257,7 @@ private fun TimeText(text: String, variant: NowPlayingPanelVariant) {
 @Composable
 private fun TransportControls(variant: NowPlayingPanelVariant, state: PlayerUiState) {
     Row(
-        modifier = Modifier.bleedHorizontally(TouchBleed),
+        modifier = Modifier.bleedHorizontally(10.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -412,4 +399,3 @@ private fun NowPlayingPanelExtraLargePreview() = PanelPreview(SonoraWindowSize.E
 @Composable
 private fun NowPlayingPanelFoldablePreview() = PanelPreview(SonoraWindowSize.UnfoldBookPosture)
 
-// endregion
