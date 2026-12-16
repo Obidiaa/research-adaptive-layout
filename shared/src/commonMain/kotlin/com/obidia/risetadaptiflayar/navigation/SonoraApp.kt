@@ -6,6 +6,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -131,6 +135,9 @@ fun SonoraAppShell(
     val shellModifier = modifier
         .fillMaxSize()
         .background(SonoraColors.Background)
+        // Side insets only: the top inset is padded inside each scrolling column so content
+        // can scroll under the status bar; the bottom inset is padded by the bottom bar.
+        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
 
     when (windowSize) {
         SonoraWindowSize.Compact -> Column(shellModifier) {
@@ -140,7 +147,9 @@ fun SonoraAppShell(
                 destinations = destinations,
                 selected = selected,
                 onSelect = onSelect,
-                modifier = Modifier.background(SonoraColors.BottomBar),
+                modifier = Modifier
+                    .background(SonoraColors.BottomBar)
+                    .navigationBarsPadding(),
             )
         }
 
@@ -201,7 +210,8 @@ private fun PlaceholderScreen(destination: SonoraDestination) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White),
+            .background(Color.White)
+            .statusBarsPadding(),
         contentAlignment = Alignment.Center,
     ) {
         Text(

@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -111,6 +112,7 @@ fun SonoraNavRail(
                 .width(84.dp)
                 .fillMaxHeight()
                 .verticalScroll(rememberScrollState())
+                .statusBarsPadding()
                 .padding(top = 48.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -176,6 +178,7 @@ fun SonoraIconRail(
             .fillMaxHeight()
             .background(SonoraColors.NavSurface)
             .verticalScroll(rememberScrollState())
+            .statusBarsPadding()
             .padding(top = 48.dp, bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -242,6 +245,7 @@ fun SonoraSideNav(
             .fillMaxHeight()
             .background(SonoraColors.NavSurface)
             .verticalScroll(rememberScrollState())
+            .statusBarsPadding()
             .padding(top = spec.wordmarkTop, bottom = 24.dp),
     ) {
         Text(
