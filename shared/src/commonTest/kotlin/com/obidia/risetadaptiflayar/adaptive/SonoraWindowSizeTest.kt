@@ -45,4 +45,24 @@ class SonoraWindowSizeTest {
     fun hingeBelowExpandedWidthIsIgnored() {
         assertEquals(SonoraWindowSize.Medium, sizeFor(720f, hinge = true))
     }
+
+    @Test
+    fun halfOpenedVerticalFoldIsBookHinge() {
+        val p = PlatformFoldPosture.from(isHalfOpened = true, foldWidth = 40.0, foldHeight = 900.0)
+        assertEquals(PlatformFoldPosture(hasSeparatingVerticalHinge = true, isTabletop = false), p)
+        assertEquals(SonoraWindowSize.UnfoldBookPosture, sizeFor(840f, p.hasSeparatingVerticalHinge, p.isTabletop))
+    }
+
+    @Test
+    fun halfOpenedHorizontalFoldIsTabletop() {
+        val p = PlatformFoldPosture.from(isHalfOpened = true, foldWidth = 900.0, foldHeight = 40.0)
+        assertEquals(PlatformFoldPosture(hasSeparatingVerticalHinge = false, isTabletop = true), p)
+        assertEquals(SonoraWindowSize.UnfoldTablePosture, sizeFor(840f, p.hasSeparatingVerticalHinge, p.isTabletop))
+    }
+
+    @Test
+    fun flatOrMissingFoldIsNotSeparating() {
+        assertEquals(PlatformFoldPosture.Flat, PlatformFoldPosture.from(false, 40.0, 900.0))
+        assertEquals(PlatformFoldPosture.Flat, PlatformFoldPosture.from(true, 0.0, 0.0))
+    }
 }
