@@ -49,10 +49,10 @@ final class FoldAwareViewController: UIViewController {
                 guard let self else { return }
                 if let hinge = update.hinge {
                     self.isHalfOpened = hinge.status == .partiallyOpen
-                    print("[Fold] hinge status=\(hinge.status) angle=\(hinge.angle * 180 / .pi)°")
+                    NSLog("%@", "[Fold] hinge status=\(hinge.status) angle=\(hinge.angle * 180 / .pi)°")
                 } else {
                     self.isHalfOpened = false
-                    print("[Fold] no hinge available")
+                    NSLog("%@", "[Fold] no hinge available")
                 }
                 self.recomputeSoon()
             }
@@ -92,7 +92,7 @@ final class FoldAwareViewController: UIViewController {
         let report = (isHalfOpened, foldWidth, foldHeight)
         if let last = lastReport, last == report { return }
         lastReport = report
-        print("[Fold] halfOpened=\(isHalfOpened) fold=\(foldWidth)x\(foldHeight)")
+        NSLog("%@", "[Fold] halfOpened=\(isHalfOpened) fold=\(foldWidth)x\(foldHeight)")
         IosFoldBridge.shared.update(isHalfOpened: isHalfOpened, foldWidth: foldWidth, foldHeight: foldHeight)
     }
 }
