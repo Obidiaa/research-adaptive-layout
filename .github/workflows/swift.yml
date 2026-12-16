@@ -1,0 +1,62 @@
+
+name: Build iPhone Duo Simulator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: xcode-27
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Select Xcode 27.1
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.1.app
+          xcodebuild -version
+
+      - name: Grant Gradle permission
+        run: chmod +x gradlew
+
+      - name: Build iPhone Duo
+        run: |
+          xcodebuild \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -configuration Debug \
+            -sdk iphonesimulator27.1 \
+            -destination 'platform=iOS Simulator,name=iPhone Duo,OS=27.1' \
+            -derivedDataPath build/ios \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Compress application
+        run: |
+          mkdir -p artifacts
+
+          APP_PATH=$(find build/ios/Build/Products/Debug-iphonesimulator \
+            -maxdepth 1 -name "*.app" -print -quit)
+
+          if [ -z "$APP_PATH" ]; then
+            echo "App not found"
+            exit 1
+          fi
+
+          ditto -c -k --keepParent \
+            "$APP_PATH" artifacts/iosApp-iPhoneDuo.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPhone-Duo-Build
+          path: artifacts/iosApp-iPhoneDuo.zip
