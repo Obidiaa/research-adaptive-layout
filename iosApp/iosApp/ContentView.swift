@@ -44,6 +44,7 @@ final class FoldAwareViewController: UIViewController {
         view.addSubview(content.view)
         content.didMove(toParent: self)
 
+        #if HAS_HINGE_API
         if #available(iOS 27.1, *) {
             let interaction = UIHingeInteraction { [weak self] _, update in
                 guard let self else { return }
@@ -58,6 +59,9 @@ final class FoldAwareViewController: UIViewController {
             }
             view.addInteraction(interaction)
         }
+        #else
+        NSLog("%@", "[Fold] built without hinge SDK – fold detection disabled")
+        #endif
     }
 
     override func viewDidLayoutSubviews() {
@@ -82,12 +86,14 @@ final class FoldAwareViewController: UIViewController {
     private func recompute() {
         var foldWidth = 0.0
         var foldHeight = 0.0
+        #if HAS_HINGE_API
         if #available(iOS 27.1, *) {
             if let fold = view.reservedRegions(kind: .division, options: .includeInactive).first {
                 foldWidth = Double(fold.frame.width)
                 foldHeight = Double(fold.frame.height)
             }
         }
+        #endif
 
         let report = (isHalfOpened, foldWidth, foldHeight)
         if let last = lastReport, last == report { return }

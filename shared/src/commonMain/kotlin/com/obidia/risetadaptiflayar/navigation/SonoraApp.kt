@@ -131,7 +131,6 @@ fun SonoraAppShell(
     val shellModifier = modifier
         .fillMaxSize()
         .background(SonoraColors.Background)
-        .windowInsetsPadding(WindowInsets.safeDrawing)
 
     when (windowSize) {
         SonoraWindowSize.Compact -> Column(shellModifier) {
