@@ -1,7 +1,6 @@
 package com.obidia.risetadaptiflayar.player
 
 import com.obidia.risetadaptiflayar.adaptive.SonoraWindowSize
-import androidx.compose.ui.unit.dp
 import com.obidia.risetadaptiflayar.home.component.player.MiniPlayerVariant
 import com.obidia.risetadaptiflayar.home.component.player.NowPlayingPanelVariant
 import com.obidia.risetadaptiflayar.home.component.player.SamplePlayerState
@@ -53,10 +52,10 @@ class PlayerVariantTest {
 
     @Test
     fun panelWidthsAndQueueLengthsMatchDesign() {
-        assertEquals(288.dp, NowPlayingPanelVariant.Expanded.width)
-        assertEquals(330.dp, NowPlayingPanelVariant.Large.width)
-        assertEquals(360.dp, NowPlayingPanelVariant.ExtraLarge.width)
-        assertEquals(412.dp, NowPlayingPanelVariant.Foldable.width)
+        assertEquals(288f / 1024f, NowPlayingPanelVariant.Expanded.widthFraction)
+        assertEquals(330f / 1366f, NowPlayingPanelVariant.Large.widthFraction)
+        assertEquals(360f / 1680f, NowPlayingPanelVariant.ExtraLarge.widthFraction)
+        assertEquals(1f, NowPlayingPanelVariant.Foldable.widthFraction)
         NowPlayingPanelVariant.entries.forEach {
             val expected = when (it) {
                 NowPlayingPanelVariant.Expanded -> 3

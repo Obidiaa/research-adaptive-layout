@@ -51,7 +51,8 @@ import risetadaptiflayar.shared.generated.resources.ic_skip_forward
 
 /** "Now playing" panels drawn in `sonora-music-app.pen`, measured per frame. */
 enum class NowPlayingPanelVariant(
-    internal val width: Dp,
+    /** Share of the window width; [Foldable] fills its whole pane (right of the hinge). */
+    val widthFraction: Float,
     internal val background: Color,
     internal val topPadding: Dp,
     internal val captionSize: TextUnit,
@@ -73,36 +74,36 @@ enum class NowPlayingPanelVariant(
     internal val queueRowSpacing: Dp,
     internal val queueCount: Int,
 ) {
-    /** Expanded (frame "Expanded · 1024×960"): 288dp column. */
+    /** Expanded (frame "Expanded · 1024×960"): 288dp column ≈ 28% of the window. */
     Expanded(
-        width = 288.dp, background = SonoraColors.PlayerPanel, topPadding = 36.dp, captionSize = 10.sp,
+        widthFraction = 288f / 1024f, background = SonoraColors.PlayerPanel, topPadding = 36.dp, captionSize = 10.sp,
         artSize = null, titleSize = 21.sp, artistSize = 12.sp, showAlbumInByline = false, likeSize = 24.dp,
         timeSize = 9.sp, showThumb = false, sideIconSize = 20.dp, skipIconSize = 24.dp, centerIconSize = 20.dp,
         queueLinkSize = 10.sp, queueCover = 40.dp, queueTitleSize = 11.sp, queueArtistSize = 9.sp,
         queueRowSpacing = 16.dp, queueCount = 3,
     ),
 
-    /** Large (frame "Large · 1366×960"): 330dp column. */
+    /** Large (frame "Large · 1366×960"): 330dp column ≈ 24% of the window. */
     Large(
-        width = 330.dp, background = SonoraColors.PlayerPanel, topPadding = 32.dp, captionSize = 10.sp,
+        widthFraction = 330f / 1366f, background = SonoraColors.PlayerPanel, topPadding = 32.dp, captionSize = 10.sp,
         artSize = null, titleSize = 22.sp, artistSize = 12.sp, showAlbumInByline = false, likeSize = 24.dp,
         timeSize = 9.sp, showThumb = false, sideIconSize = 20.dp, skipIconSize = 20.dp, centerIconSize = 20.dp,
         queueLinkSize = 10.sp, queueCover = 44.dp, queueTitleSize = 11.sp, queueArtistSize = 9.sp,
         queueRowSpacing = 12.dp, queueCount = 4,
     ),
 
-    /** Extra large (frame "Extra large · 1680×1000"): 360dp column. */
+    /** Extra large (frame "Extra large · 1680×1000"): 360dp column ≈ 21% of the window. */
     ExtraLarge(
-        width = 360.dp, background = SonoraColors.PlayerPanel, topPadding = 36.dp, captionSize = 10.sp,
+        widthFraction = 360f / 1680f, background = SonoraColors.PlayerPanel, topPadding = 36.dp, captionSize = 10.sp,
         artSize = null, titleSize = 23.sp, artistSize = 12.sp, showAlbumInByline = false, likeSize = 24.dp,
         timeSize = 9.sp, showThumb = false, sideIconSize = 20.dp, skipIconSize = 20.dp, centerIconSize = 20.dp,
         queueLinkSize = 10.sp, queueCover = 44.dp, queueTitleSize = 11.sp, queueArtistSize = 9.sp,
         queueRowSpacing = 12.dp, queueCount = 4,
     ),
 
-    /** Foldable right pane (frame "Foldable phone · unfolded"): 412dp, 320dp centered artwork. */
+    /** Foldable right pane (frame "Foldable phone · unfolded"): 100% of the pane, 320dp centered artwork. */
     Foldable(
-        width = 412.dp, background = SonoraColors.PlayerPanelFoldable, topPadding = 32.dp, captionSize = 9.sp,
+        widthFraction = 1f, background = SonoraColors.PlayerPanelFoldable, topPadding = 32.dp, captionSize = 9.sp,
         artSize = 320.dp, titleSize = 22.sp, artistSize = 11.sp, showAlbumInByline = true, likeSize = 20.dp,
         timeSize = 8.sp, showThumb = true, sideIconSize = 16.dp, skipIconSize = 20.dp, centerIconSize = 16.dp,
         queueLinkSize = 9.sp, queueCover = 40.dp, queueTitleSize = 10.sp, queueArtistSize = 8.sp,
@@ -129,7 +130,7 @@ fun NowPlayingPanel(
 ) {
     Column(
         modifier = modifier
-            .width(variant.width)
+            .fillMaxWidth()
             .fillMaxHeight()
             .background(variant.background)
             .verticalScroll(rememberScrollState())
@@ -385,19 +386,19 @@ private fun PanelPreview(windowSize: SonoraWindowSize) {
     )
 }
 
-@Preview(heightDp = 960)
+@Preview(widthDp = 288, heightDp = 960)
 @Composable
 private fun NowPlayingPanelExpandedPreview() = PanelPreview(SonoraWindowSize.Expanded)
 
-@Preview(heightDp = 960)
+@Preview(widthDp = 330, heightDp = 960)
 @Composable
 private fun NowPlayingPanelLargePreview() = PanelPreview(SonoraWindowSize.Large)
 
-@Preview(heightDp = 1000)
+@Preview(widthDp = 360, heightDp = 1000)
 @Composable
 private fun NowPlayingPanelExtraLargePreview() = PanelPreview(SonoraWindowSize.ExtraLarge)
 
-@Preview(heightDp = 960)
+@Preview(widthDp = 412, heightDp = 960)
 @Composable
 private fun NowPlayingPanelFoldablePreview() = PanelPreview(SonoraWindowSize.UnfoldBookPosture)
 
