@@ -1,12 +1,12 @@
 
 workflows:
   ios-simulator-build:
-    name: KMP iOS Simulator Build
+    name: KMP iPhone Duo Simulator Build
     max_build_duration: 60
     instance_type: mac_mini_m2
 
     environment:
-      xcode: 27.1
+      xcode: "27.1"
       java: 17
 
     scripts:
@@ -15,25 +15,40 @@ workflows:
           xcodebuild -version
           xcrun --sdk iphonesimulator --show-sdk-version
 
+      - name: Check available simulators
+        script: |
+          xcrun simctl list devices available
+
+          xcodebuild \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -showdestinations
+
       - name: Grant Gradle permission
         script: |
           chmod +x gradlew
 
-      - name: Build iOS Simulator
+      - name: Build iPhone Duo Simulator
         script: |
+          set -e
+
           xcodebuild \
             -project iosApp/iosApp.xcodeproj \
             -scheme iosApp \
             -configuration Debug \
-            -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
+            -sdk iphonesimulator27.1 \
+            -destination 'platform=iOS Simulator,name=iPhone Duo,OS=27.1' \
             -derivedDataPath build/ios \
             ARCHS=arm64 \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             build
 
       - name: Create ZIP artifact
         script: |
+          set -e
+
           mkdir -p artifacts
 
           APP_PATH=$(find build/ios/Build/Products/Debug-iphonesimulator \
@@ -44,8 +59,10 @@ workflows:
             exit 1
           fi
 
+          echo "App found: $APP_PATH"
+
           ditto -c -k --keepParent \
-            "$APP_PATH" artifacts/iosApp.zip
+            "$APP_PATH" artifacts/iosApp-iPhoneDuo.zip
 
     artifacts:
       - artifacts/*.zip
