@@ -135,9 +135,6 @@ fun SonoraAppShell(
     val shellModifier = modifier
         .fillMaxSize()
         .background(SonoraColors.Background)
-        // Side insets only: the top inset is padded inside each scrolling column so content
-        // can scroll under the status bar; the bottom inset is padded by the bottom bar.
-        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
 
     when (windowSize) {
         SonoraWindowSize.Compact -> Column(shellModifier) {
